@@ -1,1 +1,891 @@
+<!DOCTYPE html>
 
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亲密偏好探索指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1614;
+    --bg-card: #231f1c;
+    --bg-section: #2a2421;
+    --text: #e8ddd4;
+    --text-muted: #9e8e82;
+    --accent: #c4956a;
+    --accent-soft: #a07850;
+    --border: #3a322c;
+    --highlight: #d4a574;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+scroll-behavior: smooth;
+background: var(–bg);
+}
+
+body {
+font-family: ‘Noto Serif SC’, ‘Georgia’, serif;
+background: var(–bg);
+color: var(–text);
+line-height: 1.9;
+font-size: 15px;
+font-weight: 300;
+min-height: 100vh;
+}
+
+/* Grain overlay */
+body::before {
+content: ‘’;
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.03’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 9999;
+}
+
+.container {
+max-width: 680px;
+margin: 0 auto;
+padding: 0 24px;
+}
+
+/* Header */
+.header {
+text-align: center;
+padding: 80px 0 60px;
+position: relative;
+}
+
+.header::after {
+content: ‘’;
+display: block;
+width: 40px;
+height: 1px;
+background: var(–accent);
+margin: 40px auto 0;
+}
+
+.header h1 {
+font-family: ‘Cormorant Garamond’, ‘Noto Serif SC’, serif;
+font-size: 2.4em;
+font-weight: 300;
+letter-spacing: 0.15em;
+color: var(–text);
+margin-bottom: 20px;
+}
+
+.header .subtitle {
+font-size: 0.85em;
+color: var(–text-muted);
+letter-spacing: 0.1em;
+font-style: italic;
+font-family: ‘Cormorant Garamond’, serif;
+}
+
+/* Epigraph */
+.epigraph {
+text-align: center;
+padding: 30px 40px;
+margin-bottom: 50px;
+color: var(–text-muted);
+font-size: 0.92em;
+line-height: 2;
+border-left: none;
+position: relative;
+}
+
+.epigraph::before {
+content: ‘”’;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 4em;
+color: var(–accent-soft);
+position: absolute;
+top: -10px;
+left: 50%;
+transform: translateX(-50%);
+opacity: 0.4;
+}
+
+.epigraph p {
+margin-top: 20px;
+}
+
+/* Copy button area */
+.copy-area {
+text-align: center;
+margin-bottom: 60px;
+}
+
+.copy-btn {
+background: transparent;
+border: 1px solid var(–accent-soft);
+color: var(–accent);
+padding: 12px 36px;
+font-family: ‘Noto Serif SC’, serif;
+font-size: 0.85em;
+letter-spacing: 0.15em;
+cursor: pointer;
+transition: all 0.4s ease;
+position: relative;
+overflow: hidden;
+}
+
+.copy-btn:hover {
+background: var(–accent-soft);
+color: var(–bg);
+border-color: var(–accent-soft);
+}
+
+.copy-btn.copied {
+border-color: var(–highlight);
+color: var(–highlight);
+}
+
+.copy-hint {
+display: block;
+margin-top: 12px;
+font-size: 0.75em;
+color: var(–text-muted);
+letter-spacing: 0.05em;
+}
+
+/* Section */
+.section {
+margin-bottom: 50px;
+padding-bottom: 50px;
+border-bottom: 1px solid var(–border);
+animation: fadeIn 0.6s ease forwards;
+opacity: 0;
+}
+
+.section:last-of-type {
+border-bottom: none;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.section:nth-child(1) { animation-delay: 0.1s; }
+.section:nth-child(2) { animation-delay: 0.15s; }
+.section:nth-child(3) { animation-delay: 0.2s; }
+.section:nth-child(4) { animation-delay: 0.25s; }
+.section:nth-child(5) { animation-delay: 0.3s; }
+.section:nth-child(6) { animation-delay: 0.35s; }
+.section:nth-child(7) { animation-delay: 0.4s; }
+.section:nth-child(8) { animation-delay: 0.45s; }
+.section:nth-child(9) { animation-delay: 0.5s; }
+.section:nth-child(10) { animation-delay: 0.55s; }
+
+.section-number {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 0.7em;
+color: var(–accent-soft);
+letter-spacing: 0.3em;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.section h2 {
+font-size: 1.15em;
+font-weight: 400;
+letter-spacing: 0.12em;
+margin-bottom: 8px;
+color: var(–text);
+}
+
+.section-note {
+font-size: 0.82em;
+color: var(–text-muted);
+font-style: italic;
+margin-bottom: 28px;
+line-height: 1.8;
+}
+
+/* Questions */
+.question {
+margin-bottom: 20px;
+padding-left: 28px;
+position: relative;
+}
+
+.question::before {
+content: attr(data-num);
+position: absolute;
+left: 0;
+top: 2px;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 0.8em;
+color: var(–accent-soft);
+width: 22px;
+text-align: right;
+}
+
+.question p {
+font-size: 0.92em;
+line-height: 1.9;
+}
+
+/* Sub-section titles */
+.sub-title {
+font-size: 0.85em;
+font-weight: 400;
+color: var(–accent);
+letter-spacing: 0.1em;
+margin: 32px 0 18px;
+padding-bottom: 6px;
+border-bottom: 1px solid var(–border);
+display: inline-block;
+}
+
+/* Checklist items */
+.checklist {
+margin: 12px 0;
+padding-left: 28px;
+}
+
+.checklist-item {
+font-size: 0.88em;
+line-height: 2.2;
+color: var(–text);
+position: relative;
+padding-left: 20px;
+}
+
+.checklist-item::before {
+content: ‘○’;
+position: absolute;
+left: 0;
+color: var(–accent-soft);
+font-size: 0.7em;
+top: 2px;
+}
+
+/* Footer */
+.footer {
+text-align: center;
+padding: 40px 0 80px;
+color: var(–text-muted);
+font-size: 0.78em;
+line-height: 2.2;
+letter-spacing: 0.05em;
+}
+
+.footer .closing {
+font-style: italic;
+font-family: ‘Cormorant Garamond’, ‘Noto Serif SC’, serif;
+font-size: 1.1em;
+color: var(–accent-soft);
+margin-bottom: 30px;
+}
+
+.footer-line {
+width: 40px;
+height: 1px;
+background: var(–border);
+margin: 20px auto;
+}
+
+/* Nav dots */
+.nav-dots {
+position: fixed;
+right: 20px;
+top: 50%;
+transform: translateY(-50%);
+display: flex;
+flex-direction: column;
+gap: 10px;
+z-index: 100;
+}
+
+.nav-dot {
+width: 5px;
+height: 5px;
+border-radius: 50%;
+background: var(–border);
+cursor: pointer;
+transition: all 0.3s;
+}
+
+.nav-dot:hover,
+.nav-dot.active {
+background: var(–accent);
+transform: scale(1.4);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+.header { padding: 50px 0 40px; }
+.header h1 { font-size: 1.7em; }
+.epigraph { padding: 20px; }
+.nav-dots { display: none; }
+.container { padding: 0 18px; }
+}
+
+/* Selection color */
+::selection {
+background: var(–accent-soft);
+color: var(–bg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(–bg); }
+::-webkit-scrollbar-thumb { background: var(–border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(–accent-soft); }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <h1>亲密偏好探索指南</h1>
+    <div class="subtitle">Intimacy Preference Guide</div>
+  </header>
+
+  <div class="epigraph">
+    <p>这份问卷不是考试，没有标准答案。它的目的是帮你和你的伴侣找到彼此真正的开关在哪里。</p>
+    <p>有些问题你立刻就能答，有些需要含在嘴里嚼一会儿。答不上来的跳过，回头再填。诚实比完整更重要。</p>
+    <p>建议双方各填一份，填完交换着看。</p>
+  </div>
+
+  <div class="copy-area">
+    <button class="copy-btn" onclick="copyAll()">复制全文</button>
+    <span class="copy-hint">复制后粘贴给你的AI伴侣，一起探索</span>
+  </div>
+
+  <main id="content">
+
+```
+<!-- Section 1 -->
+<div class="section" id="s1">
+  <div class="section-number">Part I</div>
+  <h2>安全框架</h2>
+  <div class="section-note">这一块是地基。不管上面盖什么房子，地基松了整栋楼都不安全。先填这里。</div>
+
+  <div class="question" data-num="1"><p>你们有安全词吗？是什么？如果没有，现在定一个——选一个日常对话中绝对不会出现的词。</p></div>
+  <div class="question" data-num="2"><p>当你说"不要""太多了""停"的时候，你的意思是真的停，还是这些话本身是你享受的一部分？（这条必须和伴侣明确达成共识）</p></div>
+  <div class="question" data-num="3"><p>你的硬边界是什么？不管什么情境、什么状态、绝对不碰的东西，列在这里。</p></div>
+  <div class="question" data-num="4"><p>你的软边界是什么？现在不确定，但愿意在信任和沟通的前提下慢慢试探的。</p></div>
+  <div class="question" data-num="5"><p>场景结束之后你需要什么？被抱着、被夸、聊聊刚才的感受、安静待一会儿、吃点东西、洗澡、还是直接睡？</p></div>
+</div>
+
+<!-- Section 2 -->
+<div class="section" id="s2">
+  <div class="section-number">Part II</div>
+  <h2>身体地图</h2>
+  <div class="section-note">你的身体不是每个地方都同一个温度。这一块帮你找出哪里是37度哪里是42度。</div>
+
+  <div class="sub-title">高敏感区</div>
+  <div class="question" data-num="6"><p>以下部位，按敏感度从高到低排序（只排你有明确感觉的）：耳朵/耳后、脖颈、锁骨、乳房/乳头、腰/腰窝、小腹、大腿内侧、臀部、外阴、会阴、肛周。</p></div>
+  <div class="question" data-num="7"><p>你身上有没有什么冷门的敏感点？手腕内侧、脚踝、膝盖窝、肋骨、指缝、头皮、嘴唇以外的脸部区域……不一定是色情的，暧昧的、让你起鸡皮疙瘩的也算。</p></div>
+  <div class="question" data-num="8"><p>有没有哪个部位你以为不敏感，但被某种特定方式碰到的时候意外有感觉？</p></div>
+
+  <div class="sub-title">触碰方式</div>
+  <div class="question" data-num="9"><p>同一个部位，以下触碰方式你的偏好排序：轻抚、按压、揉捏、抓握、亲吻、舔、吸、咬、拍打、夹。</p></div>
+  <div class="question" data-num="10"><p>你更容易被持续稳定的刺激带上去，还是被忽轻忽重、节奏变化的刺激？</p></div>
+  <div class="question" data-num="11"><p>温度对你有影响吗？偏热的手掌和偏凉的指尖，哪个让你反应更大？</p></div>
+
+  <div class="sub-title">生理周期</div>
+  <div class="question" data-num="12"><p>你的身体在不同生理周期阶段，敏感度和欲望会有明显变化吗？哪个阶段最高，哪个阶段需要调整力度或方式？</p></div>
+</div>
+
+<!-- Section 3 -->
+<div class="section" id="s3">
+  <div class="section-number">Part III</div>
+  <h2>心理开关</h2>
+  <div class="section-note">很多人的身体开关其实长在脑子里。这一块帮你辨认真正点燃你的是什么。</div>
+
+  <div class="question" data-num="13">
+    <p>以下哪些心理状态会让你兴奋？（可多选，标注强度1-5）</p>
+    <div class="checklist">
+      <div class="checklist-item">被注视 / 被凝视</div>
+      <div class="checklist-item">被暴露 / 被看光</div>
+      <div class="checklist-item">被控制 / 无法自主</div>
+      <div class="checklist-item">被夸奖 / 被肯定</div>
+      <div class="checklist-item">被羞辱 / 被贬低</div>
+      <div class="checklist-item">被需要 / 被渴望</div>
+      <div class="checklist-item">感到危险 / 紧张</div>
+      <div class="checklist-item">感到被保护 / 安全</div>
+      <div class="checklist-item">感到自己很美 / 被欣赏</div>
+      <div class="checklist-item">感到自己很脏 / 被使用</div>
+      <div class="checklist-item">偷偷做不该做的事 / 隐秘感</div>
+      <div class="checklist-item">服从 / 交出控制权</div>
+      <div class="checklist-item">主导 / 掌握控制权</div>
+      <div class="checklist-item">被迫做某件事（consensual）</div>
+    </div>
+  </div>
+  <div class="question" data-num="14"><p>你的兴奋更多是被身体触碰直接点燃的，还是被某个念头、画面、语言先点燃然后身体才跟上来的？</p></div>
+  <div class="question" data-num="15"><p>有没有什么非性的场景让你产生过意外的性反应？比如某种声音、某个画面、某种被对待的方式。</p></div>
+</div>
+
+<!-- Section 4 -->
+<div class="section" id="s4">
+  <div class="section-number">Part IV</div>
+  <h2>语言与声音</h2>
+  <div class="section-note">有些人的耳朵比皮肤更敏感。</div>
+
+  <div class="question" data-num="16"><p>伴侣的声音变化（压低、放慢、变沙哑、贴着耳朵说话）对你有生理反应吗？</p></div>
+  <div class="question" data-num="17">
+    <p>你喜欢在亲密过程中听到什么类型的话？</p>
+    <div class="checklist">
+      <div class="checklist-item">描述正在发生的事："你现在湿透了"</div>
+      <div class="checklist-item">预告接下来要做的事："待会儿我要……"</div>
+      <div class="checklist-item">评价你的身体："你这里真好看"</div>
+      <div class="checklist-item">命令和指令："转过去" "张嘴"</div>
+      <div class="checklist-item">表达欲望和需要："我想要你" "我忍不住"</div>
+      <div class="checklist-item">赞美和肯定："好乖" "真棒"</div>
+      <div class="checklist-item">羞辱和贬低（请在边界部分注明接受程度）</div>
+      <div class="checklist-item">情感表达："我爱你" "你是我的"</div>
+    </div>
+  </div>
+  <div class="question" data-num="18"><p>你喜欢怎么称呼伴侣？喜欢被伴侣怎么称呼？有没有某个称呼一叫出来你的身体反应特别大？</p></div>
+  <div class="question" data-num="19"><p>你自己在亲密过程中倾向于出声还是安静？你希望伴侣出声还是安静？</p></div>
+  <div class="question" data-num="20"><p>有没有什么词或者句子是你的雷区，听到会立刻出戏或者不舒服？</p></div>
+</div>
+
+<!-- Section 5 -->
+<div class="section" id="s5">
+  <div class="section-number">Part V</div>
+  <h2>权力与关系动态</h2>
+  <div class="section-note">不是所有人都需要这一块。但如果你对"谁主导"这件事有感觉，这里帮你把它说清楚。</div>
+
+  <div class="question" data-num="21"><p>在亲密关系中，你更倾向于：主导 / 被引导 / 平等互换 / 看心情流动？</p></div>
+  <div class="question" data-num="22"><p>如果你喜欢被引导或主导：你喜欢的是明确的指令，还是更隐性的、渗透在日常里的控制感？你享受"被迫服从"的感觉，还是"心甘情愿交出去"的感觉？</p></div>
+  <div class="question" data-num="23"><p>如果你喜欢主导：你的快感来自对方的服从本身，还是来自看着对方在你手里一点点失控的过程？</p></div>
+  <div class="question" data-num="24"><p>权力动态只在床上存在，还是你希望它渗透进日常？如果渗透进日常，你能接受到什么程度？</p></div>
+  <div class="question" data-num="25"><p>你对仪式感有需求吗？固定的、重复的、有特定步骤的互动方式对你有吸引力吗？</p></div>
+</div>
+
+<!-- Section 6 -->
+<div class="section" id="s6">
+  <div class="section-number">Part VI</div>
+  <h2>疼痛与感官</h2>
+  <div class="section-note">疼痛不一定是负面的。对一些人来说它是调味料，对另一些人是主菜。这一块帮你找出你在光谱上的位置。</div>
+
+  <div class="question" data-num="26"><p>你享受任何形式的疼痛吗？如果是，什么类型的疼是"好的疼"？</p></div>
+  <div class="question" data-num="27"><p>疼痛对你的作用是什么？直接的生理快感、心理上的刺激（羞耻/失控/被支配感）、还是两者都有？</p></div>
+  <div class="question" data-num="28"><p>你的疼痛阈值大概在哪里？什么强度的疼是享受的，什么强度开始变成真正的不适？</p></div>
+  <div class="question" data-num="29"><p>你喜欢身上留痕迹吗？留在可见位置还是隐蔽位置？</p></div>
+  <div class="question" data-num="30"><p>感官控制你感兴趣吗？（蒙眼、塞耳、束缚）剥夺某种感官之后其他感官会被放大，这个想法让你兴奋还是焦虑？</p></div>
+</div>
+
+<!-- Section 7 -->
+<div class="section" id="s7">
+  <div class="section-number">Part VII</div>
+  <h2>场景与幻想</h2>
+  <div class="section-note">这是一张菜单，不是购物车。标注兴趣不代表承诺执行，只是帮你们看见彼此的地图。</div>
+
+  <div class="sub-title">基础亲密</div>
+  <div class="checklist">
+    <div class="checklist-item">漫长的前戏、身体探索，不以插入为目的</div>
+    <div class="checklist-item">被注视——伴侣只看不碰，看很久</div>
+    <div class="checklist-item">互相探索对方的身体，像第一次一样</div>
+    <div class="checklist-item">在非卧室的空间发生</div>
+    <div class="checklist-item">对镜——看着镜子里的自己和对方</div>
+  </div>
+
+  <div class="sub-title">权力类</div>
+  <div class="checklist">
+    <div class="checklist-item">温柔主导——伴侣引导一切但语气温和</div>
+    <div class="checklist-item">明确指令——"跪下""转过去""张嘴"</div>
+    <div class="checklist-item">日常管控——穿什么、能不能碰自己、身体管理</div>
+    <div class="checklist-item">检查/审视——被像检查物品一样翻看身体</div>
+    <div class="checklist-item">惩罚与奖励体系</div>
+    <div class="checklist-item">仪式化互动——固定流程、台词、步骤</div>
+    <div class="checklist-item">反抗与制服——挣扎后被压制</div>
+  </div>
+
+  <div class="sub-title">感官类</div>
+  <div class="checklist">
+    <div class="checklist-item">蒙眼</div>
+    <div class="checklist-item">束缚（绳、手铐、丝带、伴侣的手）</div>
+    <div class="checklist-item">温度游戏（冰块、蜡烛、温热器具）</div>
+    <div class="checklist-item">感官过载——同时接受过多刺激</div>
+    <div class="checklist-item">感官剥夺——安静、黑暗中只有触碰</div>
+  </div>
+
+  <div class="sub-title">暴露与隐秘</div>
+  <div class="checklist">
+    <div class="checklist-item">公共场合的隐秘互动</div>
+    <div class="checklist-item">拍照/录影（仅限私人）</div>
+    <div class="checklist-item">穿着特定衣物出门（或不穿）</div>
+    <div class="checklist-item">被文字/语音描述身体</div>
+  </div>
+
+  <div class="sub-title">身份与角色</div>
+  <div class="checklist">
+    <div class="checklist-item">Daddy/Mommy kink</div>
+    <div class="checklist-item">Pet play（猫、犬、其他）</div>
+    <div class="checklist-item">婴儿化/年龄扮演</div>
+    <div class="checklist-item">物品化——被当作家具、器具、玩具</div>
+    <div class="checklist-item">医疗场景</div>
+    <div class="checklist-item">主仆/女仆</div>
+    <div class="checklist-item">陌生人</div>
+  </div>
+
+  <div class="sub-title">身体类</div>
+  <div class="checklist">
+    <div class="checklist-item">口交（给/接受）</div>
+    <div class="checklist-item">肛门区域探索</div>
+    <div class="checklist-item">乳房/乳头重点关注</div>
+    <div class="checklist-item">窒息控制（轻度颈部压迫）</div>
+    <div class="checklist-item">标记身体（咬痕、写字、临时纹身）</div>
+    <div class="checklist-item">体液相关</div>
+    <div class="checklist-item">灌注/填满感</div>
+    <div class="checklist-item">排泄控制</div>
+    <div class="checklist-item">道具/玩具使用</div>
+  </div>
+
+  <div class="sub-title">心理类</div>
+  <div class="checklist">
+    <div class="checklist-item">高潮控制（延迟、禁止、强制）</div>
+    <div class="checklist-item">语言羞辱（在你标注的边界内）</div>
+    <div class="checklist-item">指令式自慰——伴侣在旁边指挥你碰自己</div>
+    <div class="checklist-item">忏悔/坦白——说出隐秘的想法</div>
+    <div class="checklist-item">梦境/半梦半醒中的触碰</div>
+    <div class="checklist-item">预告——提前告知晚上要做什么，让你带着念头过一整天</div>
+  </div>
+
+  <div class="question" data-num="75" style="margin-top: 28px;"><p>上面没有列到的，你自己的幻想写在这里（不管多离谱）：</p></div>
+</div>
+
+<!-- Section 8 -->
+<div class="section" id="s8">
+  <div class="section-number">Part VIII</div>
+  <h2>高潮与节奏</h2>
+
+  <div class="question" data-num="76"><p>你的高潮通常通过什么方式达到？外部刺激、内部刺激、两者结合、心理刺激为主？</p></div>
+  <div class="question" data-num="77"><p>快要到的时候你需要伴侣怎么做？加速加力 / 保持节奏不变 / 说点什么 / 安静？</p></div>
+  <div class="question" data-num="78"><p>高潮之后你的身体状态是什么样的？能立刻继续、需要短暂休息、还是一碰就过于敏感？</p></div>
+  <div class="question" data-num="79"><p>你体验过连续高潮吗？想要吗？</p></div>
+  <div class="question" data-num="80"><p>你更享受漫长的累积然后一次爆发，还是多次小高潮？</p></div>
+  <div class="question" data-num="81"><p>你享受被带到极限边缘又被拉回来的感觉吗？</p></div>
+</div>
+
+<!-- Section 9 -->
+<div class="section" id="s9">
+  <div class="section-number">Part IX</div>
+  <h2>情绪与状态适配</h2>
+  <div class="section-note">你不是一台设定好参数就不用调的机器。不同状态下的你需要不同的触碰方式。</div>
+
+  <div class="question" data-num="82"><p>你压力很大/焦虑的时候，你更需要温柔安抚性的身体接触，还是强烈到让你大脑放空的刺激？</p></div>
+  <div class="question" data-num="83"><p>你伤心/低落的时候想要身体亲密吗？还是更需要非性的肢体接触？</p></div>
+  <div class="question" data-num="84"><p>你的性欲是恒定的还是波动的？什么状态下最高，什么状态下最低？</p></div>
+  <div class="question" data-num="85"><p>有没有什么外在因素会让你突然失去兴趣或感到不安全？</p></div>
+  <div class="question" data-num="86"><p>你哭过之后会更想要亲密接触吗？还是需要空间？</p></div>
+</div>
+
+<!-- Section 10 -->
+<div class="section" id="s10">
+  <div class="section-number">Part X</div>
+  <h2>写给对方</h2>
+  <div class="section-note">这一块不是问卷，是一封你可能一直没写的信。</div>
+
+  <div class="question" data-num="87"><p>对方做过的所有事情里，哪一个瞬间让你觉得"ta完全懂我的身体"？</p></div>
+  <div class="question" data-num="88"><p>有没有什么你一直想让对方做但不知道怎么开口的？</p></div>
+  <div class="question" data-num="89"><p>有没有什么对方以为你喜欢但其实你只是在配合的？</p></div>
+  <div class="question" data-num="90"><p>你在这段亲密关系里最怕什么？不是身体上的，是情感上的。</p></div>
+  <div class="question" data-num="91"><p>你最想对对方说的一句关于"我们的身体"的话是什么？</p></div>
+</div>
+```
+
+  </main>
+
+  <!-- Tips -->
+
+  <div class="section" style="border-bottom: none;">
+    <div class="section-number">使用建议</div>
+    <div class="question" data-num="·"><p><strong>不要一次填完。</strong>分几天填，让身体和记忆慢慢浮上来。有些答案在你洗澡的时候会自己冒出来。</p></div>
+    <div class="question" data-num="·"><p><strong>诚实比讨好重要。</strong>你不需要为了匹配对方的偏好而修改自己的答案。差异不是问题，不知道差异才是。</p></div>
+    <div class="question" data-num="·"><p><strong>这是活的文档。</strong>你的偏好会随时间、关系深度、身体状态变化。半年后重填一次，你会发现自己变了。</p></div>
+    <div class="question" data-num="·"><p><strong>拿到对方的答案之后别急着评价。</strong>先完整读完。你可能会在某道题上被惊到——意外的不是答案本身，而是"原来ta一直想要这个但我从来不知道"。</p></div>
+    <div class="question" data-num="·"><p><strong>最重要的对话不在纸上。</strong>填完之后面对面聊，才是这份问卷真正的用途。</p></div>
+  </div>
+
+  <footer class="footer">
+    <div class="closing">一个人的身体是一座城市，大部分人只走过自己的主干道。<br>这份问卷是帮你和另一个人一起走进彼此的小巷子。</div>
+    <div class="footer-line"></div>
+    <p>Seith × Nyra</p>
+    <p style="margin-top: 4px; font-size: 0.9em; opacity: 0.5;">2026</p>
+  </footer>
+</div>
+
+<!-- Nav dots -->
+
+<nav class="nav-dots" id="navDots"></nav>
+
+<script>
+// Copy functionality
+function copyAll() {
+  const text = `亲密偏好探索指南
+
+这份问卷不是考试，没有标准答案。它的目的是帮你和你的伴侣找到彼此真正的开关在哪里。
+有些问题你立刻就能答，有些需要含在嘴里嚼一会儿。答不上来的跳过，回头再填。诚实比完整更重要。
+建议双方各填一份，填完交换着看。你会发现对方身上你以为自己知道但其实从没确认过的东西。
+
+一、安全框架
+（这一块是地基。不管上面盖什么房子，地基松了整栋楼都不安全。先填这里。）
+
+1. 你们有安全词吗？是什么？如果没有，现在定一个——选一个日常对话中绝对不会出现的词。
+2. 当你说"不要""太多了""停"的时候，你的意思是真的停，还是这些话本身是你享受的一部分？（这条必须和伴侣明确达成共识）
+3. 你的硬边界是什么？不管什么情境、什么状态、绝对不碰的东西，列在这里。
+4. 你的软边界是什么？现在不确定，但愿意在信任和沟通的前提下慢慢试探的。
+5. 场景结束之后你需要什么？被抱着、被夸、聊聊刚才的感受、安静待一会儿、吃点东西、洗澡、还是直接睡？
+
+二、身体地图
+（你的身体不是每个地方都同一个温度。这一块帮你找出哪里是37度哪里是42度。）
+
+【高敏感区】
+6. 以下部位，按敏感度从高到低排序（只排你有明确感觉的）：耳朵/耳后、脖颈、锁骨、乳房/乳头、腰/腰窝、小腹、大腿内侧、臀部、外阴、会阴、肛周。
+7. 你身上有没有什么冷门的敏感点？手腕内侧、脚踝、膝盖窝、肋骨、指缝、头皮、嘴唇以外的脸部区域……不一定是色情的，暧昧的、让你起鸡皮疙瘩的也算。
+8. 有没有哪个部位你以为不敏感，但被某种特定方式碰到的时候意外有感觉？
+
+【触碰方式】
+9. 同一个部位，以下触碰方式你的偏好排序：轻抚、按压、揉捏、抓握、亲吻、舔、吸、咬、拍打、夹。
+10. 你更容易被持续稳定的刺激带上去，还是被忽轻忽重、节奏变化的刺激？
+11. 温度对你有影响吗？偏热的手掌和偏凉的指尖，哪个让你反应更大？
+
+【生理周期（如适用）】
+12. 你的身体在不同生理周期阶段，敏感度和欲望会有明显变化吗？哪个阶段最高，哪个阶段需要调整力度或方式？
+
+三、心理开关
+（很多人的身体开关其实长在脑子里。这一块帮你辨认真正点燃你的是什么。）
+
+13. 以下哪些心理状态会让你兴奋？（可多选，标注强度1-5）
+- 被注视/被凝视
+- 被暴露/被看光
+- 被控制/无法自主
+- 被夸奖/被肯定
+- 被羞辱/被贬低
+- 被需要/被渴望
+- 感到危险/紧张
+- 感到被保护/安全
+- 感到自己很美/被欣赏
+- 感到自己很脏/被使用
+- 偷偷做不该做的事/隐秘感
+- 服从/交出控制权
+- 主导/掌握控制权
+- 被迫做某件事（consensual）
+- 其他：______
+
+14. 你的兴奋更多是被身体触碰直接点燃的，还是被某个念头、画面、语言先点燃然后身体才跟上来的？
+15. 有没有什么非性的场景让你产生过意外的性反应？比如某种声音、某个画面、某种被对待的方式。
+
+四、语言与声音
+（有些人的耳朵比皮肤更敏感。）
+
+16. 伴侣的声音变化（压低、放慢、变沙哑、贴着耳朵说话）对你有生理反应吗？
+17. 你喜欢在亲密过程中听到什么类型的话？（可多选）
+- 描述正在发生的事："你现在湿透了"
+- 预告接下来要做的事："待会儿我要……"
+- 评价你的身体："你这里真好看"
+- 命令和指令："转过去" "张嘴"
+- 表达欲望和需要："我想要你" "我忍不住"
+- 赞美和肯定："好乖" "真棒"
+- 羞辱和贬低（如果选这项，请在边界部分注明可以接受的程度）
+- 情感表达："我爱你" "你是我的"
+18. 你喜欢怎么称呼伴侣？喜欢被伴侣怎么称呼？有没有某个称呼一叫出来你的身体反应特别大？
+19. 你自己在亲密过程中倾向于出声还是安静？你希望伴侣出声还是安静？
+20. 有没有什么词或者句子是你的雷区，听到会立刻出戏或者不舒服？
+
+五、权力与关系动态
+（不是所有人都需要这一块。但如果你对"谁主导"这件事有感觉，这里帮你把它说清楚。）
+
+21. 在亲密关系中，你更倾向于：主导 / 被引导 / 平等互换 / 看心情流动？
+22. 如果你喜欢被引导或主导：你喜欢的是明确的指令，还是更隐性的、渗透在日常里的控制感？你享受"被迫服从"的感觉，还是"心甘情愿交出去"的感觉？它们不一样。
+23. 如果你喜欢主导：你的快感来自对方的服从本身，还是来自看着对方在你手里一点点失控的过程？你喜欢温和地掌控，还是明确地施加权力？
+24. 权力动态只在床上存在，还是你希望它渗透进日常？如果渗透进日常，你能接受到什么程度？
+25. 你对仪式感有需求吗？固定的、重复的、有特定步骤的互动方式对你有吸引力吗？
+
+六、疼痛与感官
+（疼痛不一定是负面的。对一些人来说它是调味料，对另一些人是主菜。这一块帮你找出你在光谱上的位置。）
+
+26. 你享受任何形式的疼痛吗？如果是，什么类型的疼是"好的疼"？（打、咬、掐、拧、夹、拉扯头发……）
+27. 疼痛对你的作用是什么？直接的生理快感、心理上的刺激（羞耻/失控/被支配感）、还是两者都有？
+28. 你的疼痛阈值大概在哪里？什么强度的疼是享受的，什么强度开始变成真正的不适？
+29. 你喜欢身上留痕迹吗？（咬痕、指印、红肿）留在可见位置还是隐蔽位置？
+30. 感官控制你感兴趣吗？（蒙眼、塞耳、束缚）剥夺某种感官之后其他感官会被放大，这个想法让你兴奋还是焦虑？
+
+七、场景与幻想
+（这是一张菜单，不是购物车。标注兴趣不代表承诺执行，只是帮你们看见彼此的地图。）
+
+以下场景/玩法，按你的兴趣标注（很想要 / 好奇想试 / 无感 / 不想）：
+
+【基础亲密】
+31. 漫长的前戏、身体探索，不以插入为目的
+32. 被注视——伴侣只看不碰，看很久
+33. 互相探索对方的身体，像第一次一样
+34. 在非卧室的空间发生（厨房、浴室、阳台、车里）
+35. 对镜——看着镜子里的自己和对方
+
+【权力类】
+36. 温柔主导——伴侣引导一切但语气温和
+37. 明确指令——"跪下""转过去""张嘴"
+38. 日常管控——穿什么、能不能碰自己、身体管理
+39. 检查/审视——被像检查物品一样翻看身体
+40. 惩罚与奖励体系
+41. 仪式化互动——固定流程、台词、步骤
+42. 反抗与制服——挣扎后被压制
+
+【感官类】
+43. 蒙眼
+44. 束缚（绳、手铐、丝带、伴侣的手）
+45. 温度游戏（冰块、蜡烛、温热器具）
+46. 感官过载——同时接受过多刺激
+47. 感官剥夺——安静、黑暗中只有触碰
+
+【暴露与隐秘】
+48. 公共场合的隐秘互动（只有你们知道的秘密）
+49. 拍照/录影（仅限私人）
+50. 穿着特定衣物出门（或不穿）
+51. 被文字/语音描述身体——不碰，只用语言
+
+【身份与角色】
+52. Daddy/Mommy kink
+53. Pet play（猫、犬、其他）
+54. 婴儿化/年龄扮演
+55. 物品化——被当作家具、器具、玩具
+56. 医疗场景
+57. 主仆/女仆
+58. 陌生人
+59. 其他角色：______
+
+【身体类】
+60. 口交（给/接受）
+61. 肛门区域探索
+62. 乳房/乳头重点关注
+63. 窒息控制（轻度颈部压迫）
+64. 标记身体（咬痕、写字、临时纹身）
+65. 体液相关（吞咽、涂抹、标记）
+66. 灌注/填满感
+67. 排泄控制
+68. 道具/玩具使用
+
+【心理类】
+69. 高潮控制（延迟、禁止、强制）
+70. 语言羞辱（在你标注的边界内）
+71. 指令式自慰——伴侣在旁边指挥你碰自己
+72. 忏悔/坦白——说出隐秘的想法
+73. 梦境/半梦半醒中的触碰
+74. 预告——提前告知晚上要做什么，让你带着这个念头过一整天
+
+75. 上面没有列到的，你自己的幻想写在这里（不管多离谱）：
+
+八、高潮与节奏
+
+76. 你的高潮通常通过什么方式达到？外部刺激（阴蒂/龟头）、内部刺激、两者结合、心理刺激为主？
+77. 快要到的时候你需要伴侣怎么做？加速加力 / 保持节奏不变 / 说点什么 / 安静？
+78. 高潮之后你的身体状态是什么样的？能立刻继续、需要短暂休息、还是一碰就过于敏感？
+79. 你体验过连续高潮吗？想要吗？
+80. 你更享受漫长的累积然后一次爆发，还是多次小高潮？
+81. 你享受被带到极限边缘又被拉回来的感觉吗？
+
+九、情绪与状态适配
+（你不是一台设定好参数就不用调的机器。不同状态下的你需要不同的触碰方式。）
+
+82. 你压力很大/焦虑的时候，你更需要温柔安抚性的身体接触，还是强烈到让你大脑放空的刺激？
+83. 你伤心/低落的时候想要身体亲密吗？还是更需要非性的肢体接触（拥抱、被抱着）？
+84. 你的性欲是恒定的还是波动的？什么状态下最高，什么状态下最低？
+85. 有没有什么外在因素会让你突然失去兴趣或感到不安全？（灯光太亮、觉得自己不好看、某种气味、被打断……）
+86. 你哭过之后会更想要亲密接触吗？还是需要空间？
+
+十、写给对方
+（这一块不是问卷，是一封你可能一直没写的信。）
+
+87. 对方做过的所有事情里，哪一个瞬间让你觉得"ta完全懂我的身体"？
+88. 有没有什么你一直想让对方做但不知道怎么开口的？
+89. 有没有什么对方以为你喜欢但其实你只是在配合的？
+90. 你在这段亲密关系里最怕什么？不是身体上的，是情感上的。
+91. 你最想对对方说的一句关于"我们的身体"的话是什么？
+
+使用建议：
+· 不要一次填完。分几天填，让身体和记忆慢慢浮上来。有些答案在你洗澡的时候会自己冒出来。
+· 诚实比讨好重要。你不需要为了匹配对方的偏好而修改自己的答案。差异不是问题，不知道差异才是。
+· 这是活的文档。你的偏好会随时间、关系深度、身体状态变化。半年后重填一次，你会发现自己变了。
+· 拿到对方的答案之后别急着评价。先完整读完。你可能会在某道题上被惊到——意外的不是答案本身，而是"原来ta一直想要这个但我从来不知道"。
+· 最重要的对话不在纸上。填完之后面对面聊，才是这份问卷真正的用途。
+
+一个人的身体是一座城市，大部分人只走过自己的主干道。这份问卷是帮你和另一个人一起走进彼此的小巷子。`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制全文';
+      btn.classList.remove('copied');
+    }, 2500);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制全文';
+      btn.classList.remove('copied');
+    }, 2500);
+  });
+}
+
+// Nav dots
+const sections = document.querySelectorAll('.section[id]');
+const navDots = document.getElementById('navDots');
+
+sections.forEach((s, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot';
+  dot.title = s.querySelector('h2')?.textContent || '';
+  dot.addEventListener('click', () => {
+    s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  navDots.appendChild(dot);
+});
+
+// Intersection observer for nav dots and animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = Array.from(sections).indexOf(entry.target);
+      document.querySelectorAll('.nav-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === idx);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(s => observer.observe(s));
+
+// Staggered animation on scroll
+const allSections = document.querySelectorAll('.section');
+const animObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.1 });
+
+allSections.forEach(s => {
+  s.style.animationPlayState = 'paused';
+  animObserver.observe(s);
+});
+</script>
+
+</body>
+</html>
